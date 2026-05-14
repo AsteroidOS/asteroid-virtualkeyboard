@@ -19,11 +19,11 @@
  * This is a simple QML example to show how to use asteroid-virtualkeyboard
  */
 
-import QtQuick 2.9
-import org.asteroid.controls 1.0
-import org.asteroid.utils 1.0
-import QtQuick.VirtualKeyboard 2.1
-import QtQuick.VirtualKeyboard.Settings 2.15
+import QtQuick
+import org.asteroid.controls
+import org.asteroid.utils
+import QtQuick.VirtualKeyboard
+import QtQuick.VirtualKeyboard.Settings
 
 Item {
     id: root
