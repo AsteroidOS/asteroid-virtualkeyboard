@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(asteroid-virtualkeyboard
-	VERSION 0.0.1
+	VERSION 2.1.0
 	DESCRIPTION "Virtual keyboard for AsteroidOS")
 
 find_package(ECM REQUIRED NO_MODULE)
