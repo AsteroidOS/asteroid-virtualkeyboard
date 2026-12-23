@@ -20,74 +20,27 @@
  */
 
 import QtQuick
-import org.asteroid.controls
-import org.asteroid.utils
 import QtQuick.VirtualKeyboard
-import QtQuick.VirtualKeyboard.Settings
+import org.asteroid.controls
 
 Item {
-    id: root
-    property var selected
-
-
-    Component.onCompleted: {
-        VirtualKeyboardSettings.styleName = "watch"
-        VirtualKeyboardSettings.fullScreenMode = true
+    TextField {
+        id: field
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: Dims.h(13)
+        width: Dims.w(70)
+        //% "Location Name"
+        previewText: qsTrId("id-location-name-field")
+        enterKeyAction: EnterKeyAction.Done
+        onEnterKeyClicked: Qt.inputMethod.hide()
     }
 
-    Flickable {
-        anchors.fill: parent
-        contentHeight: mycol.implicitHeight
-        boundsBehavior: Flickable.DragOverBounds
-        flickableDirection: Flickable.HorizontalAndVerticalFlick
-
-        Column {
-            id: mycol
-            anchors {
-                fill: parent
-                margins: Dims.l(15)
-            }
-
-            TextField {
-                id: locationName
-                width: parent.width
-                //% "Location Name"
-                previewText: qsTrId("id-location-name-field")
-            }
-
-            TextField {
-                id: latfield
-                width: parent.width
-                //% "Location Latitude"
-                previewText: qsTrId("id-latitude-field")
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
-            }
-
-            TextField {
-                id: lonfield
-                width: parent.width
-                //% "Location Longitude"
-                previewText: qsTrId("id-longitude-field")
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
-            }
-            IconButton {
-                id: acceptButton
-                anchors.horizontalCenter: parent.horizontalCenter
-                iconName: "ios-add-circle-outline"
-                onClicked: {
-                    selected(locationName.text, parseFloat(latfield.text), parseFloat(lonfield.text))
-                }
-            }
-        }
-    }
     InputPanel {
-        id: kbd
         anchors {
+            left: parent.left
+            right: parent.right
             bottom: parent.bottom
-            horizontalCenter: parent.horizontalCenter
-            margins: Dims.w(15)
         }
-        width: Dims.w(85)
         visible: active
     }
 }
